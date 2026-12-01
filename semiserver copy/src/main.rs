@@ -74,7 +74,6 @@ fn forwarding(ip:&str)
                 else if response.trim() == "IPFIND"
                 {
                     let mut stream = TcpStream::connect(&sender_ip).unwrap();
-                    list.retain(|ip| ip != &sender_ip);
                     if list.is_empty() {
                         stream.write_all(format!("Sorry, no one is connected. \n Use the command IPFIND to get a new list").as_bytes()).unwrap();
                     }
@@ -84,7 +83,6 @@ fn forwarding(ip:&str)
                             stream.write_all(format!("{}, {:?}\n",i, ip).as_bytes()).unwrap();
                         }
                     }
-                    list.push(sender_ip.clone());
                 }
                 else if response.trim().len() == 1 {
                     _send = list[response.trim().parse::<usize>().unwrap()].clone();

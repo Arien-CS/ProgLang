@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 
 
 fn main() {
-    let server = "127.0.0.1:6767";
+    let server = "0.0.0.0:6767";
     let srv_thread = thread::spawn(move || { forwarding(server) });
     srv_thread.join().unwrap();
 }

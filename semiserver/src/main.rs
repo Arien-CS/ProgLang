@@ -11,8 +11,8 @@ static CONNECTED: AtomicBool = AtomicBool::new(false);
 static CONNECTING: AtomicBool = AtomicBool::new(false);
 
 fn main() {                       // || is like saying make a function that calls do_work
-    let _listen = "127.0.0.1:6765";
-    let _server = "127.0.0.1:6767";
+    let _listen = "0.0.0.0:6765";
+    let _server = "172.20.10.14:6767";
     thread::spawn(move || { listen(_listen) });
     let send_thread = thread::spawn(move || { send(_server) });
     send_thread.join().unwrap();
@@ -74,8 +74,10 @@ fn send(ip:&str)
         thread::sleep(Duration::from_secs(1));
 
         //get IP to send for response loop
-        // let my_local_ip = local_ip().unwrap();
-        let my_local_ip = "127.0.0.1:6765";
+        let my_local_ip = local_ip().unwrap();
+        let my_addr = std::net::SocketAddr::new(my_local_ip, 6765);
+        writeln!(stream, "{my_addr}").unwrap();
+        // let my_local_ip = "127.0.0.1:6765";
 
         //write IP and ask for destination, set connected to true to keep messeging
         stream.write_all(format!("{}\n", my_local_ip).as_bytes()).unwrap();

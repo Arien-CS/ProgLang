@@ -16,23 +16,23 @@ Dependencies:
 
 Setup instructions:
     Server:
-        - Download server code onto device. (code found on GitHub in ProgLang/semiserver copy)
+        - Download server code onto device. (code found on GitHub in ProgLang/ServerCode)
         - retrieve server address(127.0.0.1 if on single device)
     Clients (if two device):
-        - Download both client codes onto devices (code found on GitHub in ProgLang/semiserver and ProgLang/    
-            semiserver copy 2)
+        - Download both client codes onto devices (code found on GitHub in ProgLang/client1 and ProgLang/    
+            client2)
         -change _server on line 15 to 127.0.0.1:6767 on both versions of code.
         -Comment out lines 77, 78, and 79, uncomment line 80 (if needed) on both versions of code.
             Clients (if using three+ devices):
-        - Download a version of client code on all devices(code found on GitHub in ProgLang/semiserver or ProgLang/
-            semiserver copy 2)
+        - Download a version of client code on all devices(code found on GitHub in ProgLang/client1 or ProgLang/
+            client2)
         - change _server on line 15 to IP of server device (leave the port numbers)
         - comment out line 80 and uncomment lines 77, 78, and 79 (if needed) on all devices
 
 Running application:
     -One device:
         -Open all folders containing .src for each version of code.
-        - On server (semiserver copy) do "cargo run" and wait for server to boot up.
+        - On server (ServerCode) do "cargo run" and wait for server to boot up.
         - Go to first client terminal and do "cargo run"
         - Go to second client terminal and do "cargo run"
         - On second client you should see table of IPs, enter 0 to connect to first client
